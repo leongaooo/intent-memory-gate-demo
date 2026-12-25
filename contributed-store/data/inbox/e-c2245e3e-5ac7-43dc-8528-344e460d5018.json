@@ -1,0 +1,22 @@
+{
+  "kind": "preference",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-data-analyst",
+  "statement": "日汇总必须按业务发生时间而非入库时间分组",
+  "reason": "延迟到达的数据可能在次日才入库；按入库时间汇总会把前一天的交易计入错误日期，造成日报与财务账不一致",
+  "conditions": [
+    "订单与发货数据仓库范围内"
+  ],
+  "exclusions": [
+    "监控数据延迟时可单独按入库时间统计，但不能替代业务日报"
+  ],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-12-21 经营日报口径确认",
+    "quote": "日报看业务发生时间，入库晚了不能把昨天的单算到今天。"
+  },
+  "status": "active",
+  "event_id": "e-c2245e3e-5ac7-43dc-8528-344e460d5018",
+  "recorded_at": "2026-12-25T11:51:57.795230+00:00"
+}

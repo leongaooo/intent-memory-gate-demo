@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "revision": 4,
+  "projects": {
+    "demo-data-analyst": {
+      "name": "订单与发货数据仓库",
+      "intent": "订单数据清洗、发货对账与经营日报",
+      "workspaces": [],
+      "updated_at": "2026-12-25T11:51:57.492566+00:00"
+    }
+  },
+  "rules": [
+    {
+      "kind": "preference",
+      "operation": "upsert",
+      "scope": "project",
+      "project_id": "demo-data-analyst",
+      "statement": "摄取表的空业务键必须沿用上一条有效值，不得直接删行",
+      "reason": "上游增量文件用空值表示该字段沿用上一条记录；删除这些行会丢失客户归属和当日交易，导致汇总金额偏低",
+      "conditions": [
+        "订单与发货数据仓库范围内"
+      ],
+      "exclusions": [
+        "非摄取表的空业务键仍按数据质量规则隔离，不能自动沿用"
+      ],
+      "source": {
+        "type": "explicit_user",
+        "reference": "2026-12-21 订单数据接入复盘",
+        "quote": "摄取表里 customer_id 空着就是沿用上一条，不是脏数据，别删行。"
+      },
+      "status": "active",
+      "event_id": "e-d72739d7-5f93-476c-ac43-ec24d0c24f59",
+      "recorded_at": "2026-12-25T11:51:57.578869+00:00",
+      "id": "e-d72739d7-5f93-476c-ac43-ec24d0c24f59"
+    },
+    {
+      "kind": "preference",
+      "operation": "upsert",
+      "scope": "project",
+      "project_id": "demo-data-analyst",
+      "statement": "拆分发货不能只按订单号去重，必须核对发货单号",
+      "reason": "一个订单可能分成多张发货单；只按 order_id 去重会把后续发货记录删掉，造成发货数量和收入对账不平",
+      "conditions": [
+        "订单与发货数据仓库范围内"
+      ],
+      "exclusions": [
+        "同一订单号且同一发货单号的重复记录仍应去重"
+      ],
+      "source": {
+        "type": "explicit_user",
+        "reference": "2026-12-21 发货对账复盘",
+        "quote": "同一个 order_id 可能拆成两张发货单，别只按订单号去重。"
+      },
+      "status": "active",
+      "event_id": "e-59d7da23-0ba0-4531-b01b-4923622db0cd",
+      "recorded_at": "2026-12-25T11:51:57.683166+00:00",
+      "id": "e-59d7da23-0ba0-4531-b01b-4923622db0cd"
+    },
+    {
+      "kind": "preference",
+      "operation": "upsert",
+      "scope": "project",
+      "project_id": "demo-data-analyst",
+      "statement": "日汇总必须按业务发生时间而非入库时间分组",
+      "reason": "延迟到达的数据可能在次日才入库；按入库时间汇总会把前一天的交易计入错误日期，造成日报与财务账不一致",
+      "conditions": [
+        "订单与发货数据仓库范围内"
+      ],
+      "exclusions": [
+        "监控数据延迟时可单独按入库时间统计，但不能替代业务日报"
+      ],
+      "source": {
+        "type": "explicit_user",
+        "reference": "2026-12-21 经营日报口径确认",
+        "quote": "日报看业务发生时间，入库晚了不能把昨天的单算到今天。"
+      },
+      "status": "active",
+      "event_id": "e-c2245e3e-5ac7-43dc-8528-344e460d5018",
+      "recorded_at": "2026-12-25T11:51:57.795230+00:00",
+      "id": "e-c2245e3e-5ac7-43dc-8528-344e460d5018"
+    }
+  ],
+  "applied_events": [
+    "e-d72739d7-5f93-476c-ac43-ec24d0c24f59",
+    "e-59d7da23-0ba0-4531-b01b-4923622db0cd",
+    "e-c2245e3e-5ac7-43dc-8528-344e460d5018"
+  ]
+}

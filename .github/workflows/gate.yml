@@ -79,3 +79,17 @@ jobs:
           root: demo
           text: 订单列表每页 20 条，和系统默认保持一致
           fail-on: review_existing
+
+  contributed:
+    # 这一份库不是我写的：contributed-store/ 里装的是外部贡献者交的第 4 套预设
+    # （PR #13，数据分析师），三条判断原样建成库。这一行撞上去，job 必须红。
+    # 它存在的意义：别人交的东西不是收进 README 就算完——它能真的拦住一句要合并的话。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leongaooo/intent-memory@v0
+        with:
+          root: contributed-store
+          project: demo-data-analyst
+          text: 把摄取表的空业务键行直接删除
+          fail-on: review_existing

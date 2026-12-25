@@ -1,0 +1,22 @@
+{
+  "kind": "preference",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-data-analyst",
+  "statement": "拆分发货不能只按订单号去重，必须核对发货单号",
+  "reason": "一个订单可能分成多张发货单；只按 order_id 去重会把后续发货记录删掉，造成发货数量和收入对账不平",
+  "conditions": [
+    "订单与发货数据仓库范围内"
+  ],
+  "exclusions": [
+    "同一订单号且同一发货单号的重复记录仍应去重"
+  ],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-12-21 发货对账复盘",
+    "quote": "同一个 order_id 可能拆成两张发货单，别只按订单号去重。"
+  },
+  "status": "active",
+  "event_id": "e-59d7da23-0ba0-4531-b01b-4923622db0cd",
+  "recorded_at": "2026-12-25T11:51:57.683166+00:00"
+}

@@ -1,0 +1,5 @@
+{
+  "enabled": true,
+  "source": "data-analyst preset (PR #13)",
+  "quote": "摄取表里 customer_id 空着就是沿用上一条，不是脏数据，别删行。"
+}

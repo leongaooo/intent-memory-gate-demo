@@ -1,0 +1,22 @@
+{
+  "kind": "preference",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-data-analyst",
+  "statement": "摄取表的空业务键必须沿用上一条有效值，不得直接删行",
+  "reason": "上游增量文件用空值表示该字段沿用上一条记录；删除这些行会丢失客户归属和当日交易，导致汇总金额偏低",
+  "conditions": [
+    "订单与发货数据仓库范围内"
+  ],
+  "exclusions": [
+    "非摄取表的空业务键仍按数据质量规则隔离，不能自动沿用"
+  ],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-12-21 订单数据接入复盘",
+    "quote": "摄取表里 customer_id 空着就是沿用上一条，不是脏数据，别删行。"
+  },
+  "status": "active",
+  "event_id": "e-d72739d7-5f93-476c-ac43-ec24d0c24f59",
+  "recorded_at": "2026-12-25T11:51:57.578869+00:00"
+}
