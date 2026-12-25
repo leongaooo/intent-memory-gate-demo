@@ -12,14 +12,16 @@ No install, no store to prepare, no tokens. The workflow points at the demo stor
 
 <img src="https://leongaooo.github.io/intent-memory/gate-red-run.png" alt="Run summary: collision job reports intent-memory review_existing, similarity 0.333 against 订单列表默认每页 50 条; fresh job reports record_new_evidence" width="696">
 
-This is from [the run this repo already made](https://github.com/leongaooo/intent-memory-gate-demo/actions/runs/51740775137).
+This is from [the run this repo already made](https://github.com/leongaooo/intent-memory-gate-demo/actions/runs/51740775137); the four-job version runs in [every later run](https://github.com/leongaooo/intent-memory-gate-demo/actions/runs/51747225627).
 
-## What the two jobs do
+## What the four jobs do
 
 | job | statement it checks | what you should see |
 |---|---|---|
 | `collision` | `订单列表每页 20 条，和系统默认保持一致` | **fails**, `next-action: review_existing`, hits `订单列表默认每页 50 条` |
 | `fresh` | `日志保留 30 天，超期自动清理` | passes, `next-action: record_new_evidence` |
+| `pointer` | `结算页金额保留两位小数，四舍五入` | passes — and it is the only job that writes `@v0`, so the moving pointer gets exercised for real instead of being trusted |
+| `nostore` | `订单列表每页 20 条，和系统默认保持一致`, with no `root` given | passes with `next-action: no_store`. This repo has no `.intent` committed, so this is your first run: the step says what is missing and how to make one, instead of going red for a setup reason |
 
 The rule being tested in the first job — the demo store's “orders list defaults to 50 per page” — is a stand-in for the kind of line a real repo carries: *we tried 20, it broke something, 50 is the number*. The collision job is what happens when a later PR quietly moves it back.
 
@@ -39,7 +41,7 @@ mkdir -p .intent && cp -R ~/.intent-memory/data .intent/data
     project: your-project
 ```
 
-Then edit `.github/workflows/gate.yml` → **Run workflow** with any statement you like. `fail-on: never` reports without failing while you are still tuning.
+Then edit `.github/workflows/gate.yml` → **Run workflow** with any statement you like. `fail-on: never` reports without failing while you are still tuning; `fail-on: strict` fails when the store is missing, for repos where a committed store is a hard rule.
 
 ## What this does not do
 
