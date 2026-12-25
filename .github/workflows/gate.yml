@@ -1,0 +1,43 @@
+name: gate
+
+# push 时自动跑一次（模板仓库第一次提交就会红，这就是要看的东西）；
+# 之后在 Actions 页面点 "Run workflow" 可以随时换一句话再撞一次。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      statement:
+        description: 想查的那句话（留空就用仓库里那句撞库的）
+        required: false
+        default: ""
+
+jobs:
+  collision:
+    # 这一句和 demo 库里的「订单列表默认每页 50 条」冲突，所以这个 job 会失败。
+    # 失败就是结果：summary 里写着撞上了哪条、什么 scope、相似度多少。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the store whether this line contradicts a decision
+        uses: leongaooo/intent-memory@v0.7.4
+        with:
+          root: demo
+          project: demo-orders
+          text: ${{ inputs.statement || '订单列表每页 20 条，和系统默认保持一致' }}
+
+  fresh:
+    # 对照组：这句话库里没有，所以这个 job 应该通过。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leongaooo/intent-memory@v0.7.4
+        id: gate
+        with:
+          root: demo
+          project: demo-orders
+          text: 日志保留 30 天，超期自动清理
+      - name: What it decided
+        run: |
+          echo "next-action=${{ steps.gate.outputs.next-action }}"
+          echo "candidates=${{ steps.gate.outputs.candidates }}"
