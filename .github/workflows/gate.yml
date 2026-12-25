@@ -27,7 +27,7 @@ jobs:
           text: ${{ inputs.statement || '订单列表每页 20 条，和系统默认保持一致' }}
 
   pointer:
-    # 这一份用 @v0 大版本指针，别的 job 用的是 @v0.7.4 精确版本。
+    # 这一份用 @v0 大版本指针，别的 job 用的是 @v0.7.5 精确版本。
     # 文档里推荐写 @v0（每次发版跟着移动），这里就真跑一次，证明指针没烂。
     runs-on: ubuntu-latest
     steps:
@@ -37,6 +37,21 @@ jobs:
           root: demo
           project: demo-orders
           text: 结算页金额保留两位小数，四舍五入
+
+  nostore:
+    # 最像刚接手的那次：这个仓库里还没有 .intent，root 保持默认。
+    # 从 0.7.5 起这不是失败，summary 会说清"没有库，没得比"以及下一步该干嘛。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leongaooo/intent-memory@v0
+        id: gate
+        with:
+          text: 订单列表每页 20 条，和系统默认保持一致
+      - name: It says what is missing instead of going red
+        run: |
+          echo "next-action=${{ steps.gate.outputs.next-action }}"
+          echo "candidates=${{ steps.gate.outputs.candidates }}"
 
   fresh:
     # 对照组：这句话库里没有，所以这个 job 应该通过。
