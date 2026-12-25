@@ -34,7 +34,7 @@ mkdir -p .intent && cp -R ~/.intent-memory/data .intent/data
 ```
 
 ```yaml
-- uses: leongaooo/intent-memory@v0.7.5
+- uses: leongaooo/intent-memory@v0.7.6
   with:
     root: .intent
     text: 你想加的那句话
