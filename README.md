@@ -10,6 +10,10 @@ Three clicks:
 
 No install, no store to prepare, no tokens. The workflow points at the demo store bundled inside the `intent-memory` wheel (`root: demo`), so it works in your copy from the first second.
 
+<img src="https://leongaooo.github.io/intent-memory/gate-red-run.png" alt="Run summary: collision job reports intent-memory review_existing, similarity 0.333 against 订单列表默认每页 50 条; fresh job reports record_new_evidence" width="696">
+
+This is from [the run this repo already made](https://github.com/leongaooo/intent-memory-gate-demo/actions/runs/51740775137).
+
 ## What the two jobs do
 
 | job | statement it checks | what you should see |
