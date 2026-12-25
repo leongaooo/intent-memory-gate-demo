@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ask the store whether this line contradicts a decision
-        uses: leongaooo/intent-memory@v0.7.4
+        uses: leongaooo/intent-memory@v0.7.5
         with:
           root: demo
           project: demo-orders
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leongaooo/intent-memory@v0.7.4
+      - uses: leongaooo/intent-memory@v0.7.5
         id: gate
         with:
           root: demo
