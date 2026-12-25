@@ -68,3 +68,14 @@ jobs:
         run: |
           echo "next-action=${{ steps.gate.outputs.next-action }}"
           echo "candidates=${{ steps.gate.outputs.candidates }}"
+  printed:
+    # 这一段是从 `intent check --workflow` 原样打出来的那份门禁里搬过来的（只把 root 指到 demo 库）。
+    # 它存在的意义：证明"存下来就能用"不是文案，是这条命令在真 runner 上真的会红。
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leongaooo/intent-memory@v0
+        with:
+          root: demo
+          text: 订单列表每页 20 条，和系统默认保持一致
+          fail-on: review_existing
