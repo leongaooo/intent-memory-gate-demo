@@ -23,7 +23,7 @@ This is from [the run this repo already made](https://github.com/leongaooo/inten
 | `pointer` | `结算页金额保留两位小数，四舍五入` | passes — and it is the only job that writes `@v0`, so the moving pointer gets exercised for real instead of being trusted |
 | `nostore` | `订单列表每页 20 条，和系统默认保持一致`, with no `root` given | passes with `next-action: no_store`. This repo has no `.intent` committed, so this is your first run: the step says what is missing and how to make one, instead of going red for a setup reason |
 | `printed` | same colliding line | **fails** — and this job is `intent check --workflow`'s output pasted in verbatim, only `root` changed to `demo`. It exists because "the snippet works" should be a run, not a sentence |
-| `contributed` | `把摄取表的空业务键行直接删除` | **fails** — and the store behind it (`contributed-store/`) is not mine: it is the fourth preset contributed from outside (PR #13, data analyst), built into a real store. Contributed data does not stop at a README line; it can stop a change |`n| `contributed` | `把摄取表的空业务键行直接删除` | **fails** — and the store behind it (`contributed-store/`) is not mine: it is the fourth preset contributed from outside (PR #13, data analyst), three judgments built into a real store. Contributed data does not stop at a README line; it can stop a change |
+| `contributed` | `把摄取表的空业务键行直接删除` | **fails** — and the store behind it (`contributed-store/`) is not mine: it is the fourth preset contributed from outside (PR #13, data analyst), three judgments built into a real store. Contributed data does not stop at a README line; it can stop a change |
 
 The rule being tested in the first job — the demo store's “orders list defaults to 50 per page” — is a stand-in for the kind of line a real repo carries: *we tried 20, it broke something, 50 is the number*. The collision job is what happens when a later PR quietly moves it back.
 
@@ -36,7 +36,7 @@ mkdir -p .intent && cp -R ~/.intent-memory/data .intent/data
 ```
 
 ```yaml
-- uses: leongaooo/intent-memory@v0.7.6
+- uses: leongaooo/intent-memory@v0
   with:
     root: .intent
     text: 你想加的那句话
@@ -44,6 +44,15 @@ mkdir -p .intent && cp -R ~/.intent-memory/data .intent/data
 ```
 
 Then edit `.github/workflows/gate.yml` → **Run workflow** with any statement you like. `fail-on: never` reports without failing while you are still tuning; `fail-on: strict` fails when the store is missing, for repos where a committed store is a hard rule.
+
+**Ask before you push, without a runner.** The same check runs locally, read-only:
+
+```bash
+pipx run --spec intent-memory intent gate --demo --text "订单列表每页 20 条"   # bundled demo store
+pipx run --spec intent-memory intent gate --text "你想加的那句话" --project your-project   # your own store in INTENT_HOME
+```
+
+It prints red or green, the judgment it hit, and the similarity — the same path this workflow takes. Add `--report break.md` and it fills in the report template when the gate stays green on a line that should have gone red.
 
 ## What this does not do
 
